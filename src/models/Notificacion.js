@@ -1,0 +1,15 @@
+import Usuario from "./Usuario"
+
+class Notificacion {
+    constructor(id, createdAt, descripcion, cabecera, userId) {
+        this.id = id
+        this.createdAt = createdAt
+        this.descripcion = descripcion
+        this.cabecera = cabecera
+        this.userId = userId
+    }
+
+    static fromSupabase(datosDB){
+        return new Notificacion(datosDB.id, datosDB.created_at, datosDB.descripcion, datosDB.cabecera, datosDB.user_id)
+    }
+}
