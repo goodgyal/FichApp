@@ -12,7 +12,8 @@ export async function ficharAhora(tipo) {
             async (pos) => {
                 try {
                     const { latitude, longitude } = pos.coords
-                    const fichaje = await createFichaje( { userId, lat: latitude, lon: longitude, tipo: tipo})
+                    const ubicacion = `POINT(${longitude} ${latitude})`;
+                    const fichaje = await createFichaje( { ubicacion: ubicacion, tipo: tipo, userId: userId})
                     resolve(fichaje)
                 } catch (e) {
                     reject(e)
@@ -21,5 +22,16 @@ export async function ficharAhora(tipo) {
             (err) => reject(err),
             { enableHighAccuracy: true, timeout: 10000, maximumAge: 0}
         )
+    })
+}
+
+export function filtrarFichajesPorFechas(fecha1, fecha2, fichajes) {
+    const inicio = new Date(fecha1)
+    const fin = new Date(fecha2)
+
+    return fichajes.filter((fichaje) => {
+        if (!fichaje.createdAt) return false
+        const fechaFichaje = new Date(String(fichaje.createdAt).replace(" ", "T"))
+        return fechaFichaje >= inicio && fechaFichaje <= fin
     })
 }

@@ -9,6 +9,7 @@ export async function createNotificacion(notificacionData) {
                 created_at: notificacionData.createdAt,
                 descripcion: notificacionData.descripcion,
                 cabecera: notificacionData.cabecera,
+                vista: notificacionData.vista,
                 user_id: notificacionData.userId
             }
         ])
@@ -37,11 +38,11 @@ export async function getNoficicacionById(notificacionId){
     return data ? Notificacion.fromSupabase(data) : null
 }
 
-export async function getNotificacionesByUsuarioId(usuarioId){
+export async function getNotificacionesByUserId(userId){
     const {data, error} = await supabase
         .from('Notificaciones')
         .select('*')
-        .eq('usuario_id', usuarioId)
+        .eq('user_id', userId)
 
     if (error) {
         console.error("Error consultando las notificaciones:", error.message)
@@ -49,7 +50,7 @@ export async function getNotificacionesByUsuarioId(usuarioId){
     }
 
     if (!data) {
-        []
+        return []
     }
 
     return data.map(datoPlano => Notificacion.fromSupabase(datoPlano))
@@ -60,6 +61,7 @@ export async function updateNotificacion(notificacionId, cambios){
     if (cambios.createdAt) datosUpdate.created_at = cambios.createdAt
     if (cambios.descripcion) datosUpdate.descripcion = cambios.descripcion
     if (cambios.cabecera) datosUpdate.cabecera = cambios.cabecera
+    if (cambios.vista) datosUpdate.vista = cambios.vista
     if (cambios.userId) datosUpdate.user_id = cambios.userId
 
     const {data, error} = await supabase

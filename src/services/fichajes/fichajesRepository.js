@@ -6,12 +6,12 @@ export async function createFichaje(fichajeData) {
         .from("Fichajes")
         .insert([
             {
-                created_at: fichajeData.createdAt,
                 ubicacion: fichajeData.ubicacion,
                 tipo: fichajeData.tipo,
                 user_id: fichajeData.userId
             }
         ])
+        .select()
 
     if (error) {
         console.error("Error crando el fichaje:", error.message)

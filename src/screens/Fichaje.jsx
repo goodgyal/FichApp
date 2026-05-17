@@ -29,11 +29,11 @@ export default function Fichaje() {
                 <label className="mb-3">Presione el botón inferior para realizar el fichaje</label>
                 <button 
                     className="h-10 w-40 bg-black rounded-xl text-white hover:text-yellow-200 border border-slate-300 hover:border-red-500"
-                    onClick={() => {
+                    onClick={async () => {
                         if(tipo == "") {
                             toast.error("Campos incompletos")
                         } else {
-                            ficharAhora(tipo)
+                            await ficharAhora(tipo)
                             toast.success("Fichaje registrado")
                         }
                     }}
