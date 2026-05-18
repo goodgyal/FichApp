@@ -7,37 +7,45 @@ export default function Fichaje() {
     const [tipo, setTipo] = useState("");
     // const [toasterVisibility, setToasterVisibility] = useState("")
 
+    const manejarFichaje = (tipo) => {
+        setTipo(tipo)
+    }
+
     return(
         <div className="p-10">
-            <h2 className="text-4xl font-bold mb-5">Registro de fichajes</h2>
-            <div className="flex flex-col mb-5">
-                <label className="mb-3" htmlFor="tipo-input">¿Entra usted a trabajar o sale?</label>
-                <select
-                    id="tipo-input"
-                    value={tipo}
-                    onChange={(e) => setTipo(e.target.value)}
-                    className={`h-10 w-60 px-3 border rounded ${
-                        tipo === "" ? "text-slate-400" : "text-slate-900"
-                    }`}
-                >
-                    <option value="" disabled hidden>Seleccione una opción</option>
-                    <option className="text-slate-900" value="entrada">Entro</option>
-                    <option className="text-slate-900" value="salida">Salgo</option>
-                </select>
-            </div>
-            <div className="flex flex-col">
-                <label className="mb-3">Presione el botón inferior para realizar el fichaje</label>
-                <button 
-                    className="h-10 w-40 bg-black rounded-xl text-white hover:text-yellow-200 border border-slate-300 hover:border-red-500"
-                    onClick={async () => {
-                        if(tipo == "") {
-                            toast.error("Campos incompletos")
-                        } else {
-                            await ficharAhora(tipo)
-                            toast.success("Fichaje registrado")
-                        }
-                    }}
-                >Fichar ahora</button>
+            <h2 className="text-2xl font-bold mb-5">Registro de fichajes</h2>
+            <div className="p-4 rounded-2xl border-slate-200 shadow-sm">
+                <div className="flex flex-col mb-5">
+                    <label className="mb-3" htmlFor="tipo-input">¿Entra usted a trabajar o sale?</label>
+                    <div className="flex gap-4">
+                        <button 
+                            onClick={() => manejarFichaje("entrada")}
+                            className="flex-1 py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-2xl shadow-sm active:scale-95 transition-all"
+                        >
+                            🟢 Inicio de jornada
+                        </button>
+                        
+                        <button 
+                            onClick={() => manejarFichaje("salida")}
+                            className="flex-1 py-4 bg-slate-600 hover:bg-slate-700 text-white font-bold rounded-2xl shadow-sm active:scale-95 transition-all"
+                        >
+                            🔴 Fin de jornada
+                        </button>
+                    </div>
+                </div>
+                <div className="flex">
+                    <button 
+                        className="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-medium rounded-xl shadow-sm transition-all duration-150"
+                        onClick={async () => {
+                            if(tipo == "") {
+                                toast.error("Campos incompletos")
+                            } else {
+                                await ficharAhora(tipo)
+                                toast.success("Fichaje registrado")
+                            }
+                        }}
+                    >Fichar</button>
+                </div>
             </div>
             <Toaster position="top"/>
         </div>

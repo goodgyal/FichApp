@@ -30,15 +30,28 @@ export default function VentanaDeNotificaciones() {
     }, [])
 
     const eliminar = async (notificacionId) => {
-        const result = deleteNotificacionById(notificacionId)
+        const result = await deleteNotificacionById(notificacionId)
         if (!result) {
             console.error("Error eliminando la notificacion")
             toast.error("Notificación no eliminada. Por favor, inténtelo de nuevo.")
             return
         }
+        const userId = await getUserId()
+        const notificacionesData = await getNotificacionesByUserId(userId)
+        if (notificacionesData) setNotificaciones(notificacionesData)
         toast.success("Notificación eliminada con éxito")
         return
     }
+
+    const claseDiv = (leida) => {
+    if (leida) {
+        // Fondo gris muy suave para las ya vistas
+        return "flex items-center justify-between p-4 bg-slate-50 hover:bg-slate-100 transition-colors border border-black rounded-xl mb-3";
+    } else {
+        // Fondo violeta pastel (violet-100) para que el texto resalte y no canse la vista
+        return "flex items-center justify-between p-4 bg-violet-100 hover:bg-violet-200 transition-colors border border-black rounded-xl mb-3";
+    }
+}
 
     return (
         <div className="bg-slate-50 p-6 border-b border-slate-200">
@@ -54,7 +67,7 @@ export default function VentanaDeNotificaciones() {
                 </span>
             </div>
             {notificaciones.map((notificacion) => (
-                <div key={notificacion.id} className='flex items-center justify-between p-4 hover:bg-slate-50 transition-colors border border-black rounded-xl'>
+                <div key={notificacion.id} className={claseDiv(notificacion.vista)}>
                     <div className="flex flex-col">
                         <span className='font-semibold text-gray-800 text-lg'>{notificacion.cabecera}</span>
                         <span className="text-xs text-gray-400 uppercase tracking-tighter">{notificacion.createdAt}</span>

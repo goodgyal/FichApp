@@ -16,24 +16,35 @@ import { getNotificacionesByUserId } from './services/notificaciones/notificacio
 
 function App() {
   const [sesion, setSesion] = useState(null);
-  const [notificaciones, setNotificaciones] = useState(null)
+  const [user, setUser] = useState(null)
+  const [notificaciones, setNotificaciones] = useState([])
 
   useEffect(() => {
-    supabase.auth.getSession().then(async ({ data: { session } }) => {
-      setSesion(session);
-      setNotificaciones(await getNotificacionesByUserId(session.user.id))
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setSesion(session)
+      setUser(session.user ?? null)
     });
 
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (_event, session) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       console.log("Evento de Auth:", _event);
-      setSesion(session);
-      setNotificaciones(await getNotificacionesByUserId(session.user.id))
+      setSesion(session)
+      setUser(session.user ?? null)
     });
 
     return () => {
-      subscription.unsubscribe();
+      subscription.unsubscribe()
     };
   }, [])
+
+  useEffect( () => {
+      const cargarNotificaciones = async () => {
+      if (user) {
+        const notificacionesData = await getNotificacionesByUserId(user.id)
+        if (notificacionesData) setNotificaciones(notificacionesData)
+      }
+    }
+    cargarNotificaciones()
+  }, [user])
 
   return (
     <>

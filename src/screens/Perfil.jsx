@@ -56,7 +56,7 @@ export default function Perfil() {
         <div className="p-10">
             <div className="mb-5">
                 <h2 className="text-2xl font-bold text-slate-800 mb-3">Información personal</h2>
-                <div className="rounded-xl border border-slate-200 shadow-sm">
+                <div className="rounded-2xl border border-slate-200 shadow-sm">
                     <div className="bg-white p-4">
                         <p className="text-sm text-slate-500 font-semibold uppercase tracking-wider mb-1">Nombre</p>
                         <p className="text-slate-700 leading-relaxed">{usuario.nombre}</p>
@@ -74,7 +74,7 @@ export default function Perfil() {
             {trabajo && (
                 <div className="mb-5">
                     <h2 className="text-2xl font-bold text-slate-800 my-3">Información a cerca del trabajo</h2>
-                    <div className="rounded-xl border border-slate-200 shadow-sm">
+                    <div className="rounded-2xl border border-slate-200 shadow-sm">
                         <div className="bg-white p-4">
                             <p className="text-sm text-slate-500 font-semibold uppercase tracking-wider mb-1">Cargo</p>
                             <p className="text-slate-700 leading-relaxed">{trabajo.cargo}</p>
@@ -93,7 +93,7 @@ export default function Perfil() {
             {fichajes && (
                 <div className="mb-5">
                     <h2 className="text-2xl font-bold text-slate-800 my-3">Información a cerca de los fichajes</h2>
-                    <div className="rounded-xl border border-slate-200 shadow-sm">
+                    <div className="rounded-2xl border border-slate-200 shadow-sm">
                         <div className="bg-white p-4">
                             <p className="text-sm text-slate-500 font-semibold uppercase tracking-wider mb-1">Fichajes</p>
                             <p className="text-slate-700 leading-relaxed">{fichajes.length} fichajes registrados</p>
@@ -108,7 +108,7 @@ export default function Perfil() {
             {notificaciones && (
                 <div className="mb-5">
                     <h2 className="text-2xl font-bold text-slate-800 my-3">Notificaciones</h2>
-                    <div className="rounded-xl border border-slate-200 shadow-sm">
+                    <div className="rounded-2xl border border-slate-200 shadow-sm">
                         <div className="bg-white p-4">
                             <NavLink className="text-sm text-blue-400 font-semibold tracking-wider mb-1" to="/notificaciones/">Consultar notificaciones ({notificaciones.length})</NavLink>
                         </div>

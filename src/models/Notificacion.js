@@ -11,7 +11,7 @@ class Notificacion {
     }
 
     static fromSupabase(datosDB){
-        return new Notificacion(datosDB.id, datosDB.created_at, datosDB.descripcion, datosDB.cabecera, datosDB.user_id)
+        return new Notificacion(datosDB.id, datosDB.created_at, datosDB.descripcion, datosDB.cabecera, datosDB.vista, datosDB.user_id)
     }
 }
 
