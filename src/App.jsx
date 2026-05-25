@@ -9,14 +9,18 @@ import GruposDeTrabajo from './screens/GruposDeTrabajo'
 import DetallesTrabajo from './screens/DetallesTrabajo'
 import DetallesNotificacion from './screens/DetallesNotificacion'
 import VentanaDeNotificaciones from './screens/VentanaDeNotificaciones'
+import FichajesView from './screens/FichajesView'
 import { useEffect, useState } from 'react'
 import { supabase } from './services/supabaseClient'
 import campana from './assets/icons/campana.png'
 import { getNotificacionesByUserId } from './services/notificaciones/notificacionesRepository'
+import { getRol } from './services/usuarios/usuariosServices'
+import VentanaEmpleados from './screens/VentanaEmpleados'
 
 function App() {
   const [sesion, setSesion] = useState(null);
   const [user, setUser] = useState(null)
+  const [rol, setRol] = useState(null)
   const [notificaciones, setNotificaciones] = useState([])
 
   useEffect(() => {
@@ -41,6 +45,8 @@ function App() {
       if (user) {
         const notificacionesData = await getNotificacionesByUserId(user.id)
         if (notificacionesData) setNotificaciones(notificacionesData)
+        const rolData = await getRol()
+        if (rolData) setRol(rolData)
       }
     }
     cargarNotificaciones()
@@ -53,13 +59,15 @@ function App() {
           {!sesion && (
             <NavLink to="/signIn">Identificación</NavLink>
           )}
-          {sesion && (
+          {sesion && rol && (
             <div className='flex w-full'>
               <div className='flex justify-center gap-20 w-49/50'>
                 <NavLink to="/perfil">Perfil</NavLink>
-                <NavLink to="/fichaje">Fichaje</NavLink>
-                <NavLink to="/historial">Historial</NavLink>
-                <NavLink to="/puestos">Puestos de trabajo</NavLink>
+                {/* <NavLink to="/fichaje">Fichaje</NavLink>
+                <NavLink to="/historial">Historial</NavLink> */}
+                {rol === "empleador" && (<NavLink to="/puestos">Puestos de trabajo</NavLink>)}
+                {rol === "trabajador" && (<NavLink to="/fichajes">Fichajes</NavLink>)}
+                {rol === "empleador" && (<NavLink to="/trabajadores">Mis trabajadores</NavLink>)}
               </div>
               <div className='w-1/50'>
                 <NavLink to="/notificaciones" className="flex">
@@ -75,12 +83,15 @@ function App() {
         <Route path="/signIn" element={<SignIn/>}/>
         <Route path="/signUp" element={<SignUp/>}/>
         <Route path="/perfil" element={<Perfil/>}/>
+        <Route path='/perfil/:id' element={<Perfil/>}/>
         <Route path="/trabajo/:id" element={<DetallesTrabajo/>}/>
         <Route path="/notificacion/:id" element={<DetallesNotificacion/>}/>
         <Route path="/fichaje" element={<Fichaje/>}/>
         <Route path="historial" element={<HistorialFichajes/>}/>
         <Route path="/puestos" element={<GruposDeTrabajo/>}/>
         <Route path="/notificaciones" element={<VentanaDeNotificaciones/>}/>
+        <Route path="/fichajes" element={<FichajesView/>}/>
+        <Route path="/trabajadores" element={<VentanaEmpleados/>}/>
       </Routes>
     </>
   )

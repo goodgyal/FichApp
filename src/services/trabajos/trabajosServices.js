@@ -1,7 +1,7 @@
 import Horario from "../../models/Horario";
 import Trabajo from "../../models/Trabajo";
 import { getUser } from "../authServices";
-import { createTrabajo, getAllTrabajosByEmpleadorId } from "./trabajosRepository"
+import { createTrabajo, getTrabajosByEmpleadorId } from "./trabajosRepository"
 import { createHorario } from "../horarios/horariosRepository"
 import { createDia } from "../dias/diasRepository";
 import { createFechaFestiva } from "../fechaFestiva/fechasFestivasRepository";
@@ -14,7 +14,7 @@ export async function getTrabajos() {
             return null
         }
 
-        const trabajos = await getAllTrabajosByEmpleadorId(user.id)
+        const trabajos = await getTrabajosByEmpleadorId(user.id)
         if (!trabajos){
             console.warn("No se han encontrado trabajos")
             return null

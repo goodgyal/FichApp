@@ -92,11 +92,12 @@ export default function GruposDeTrabajo() {
     }
 
     return(
-        <div>
+        <div className='p-4'>
+            <h2 className='text-2xl font-bold text-slate-800 mb-5'>Puestos de trabajo</h2>
             <details className="group border rounded-lg overflow-hidden mb-6 shadow-sm">
-                <summary className="bg-slate-50 p-4 cursor-pointer font-bold group-open:bg-indigo-50 transition-colors flex justify-between items-center">
-                    <span>🏗️ Crear puesto de trabajo</span>
+                <summary className="bg-violet-100 hover:bg-violet-200 p-4 cursor-pointer font-bold group-open:bg-indigo-50 transition-colors flex justify-start items-center gap-2">
                     <span className="text-indigo-500 group-open:rotate-180 transition-transform">▼</span>
+                    <span>Crear puesto de trabajo</span>
                 </summary>
 
                 <div className="p-6 bg-white space-y-8">
@@ -300,8 +301,9 @@ export default function GruposDeTrabajo() {
                 </div>
             </details>
             <details className="group border rounded-lg overflow-hidden mt-4">
-                <summary className="bg-gray-100 p-4 cursor-pointer font-bold group-open:bg-indigo-50 transition-colors">
-                    Visualizar mis puestos de trabajo ({misTrabajos.length})
+                <summary className="bg-violet-100 hover:bg-violet-200 p-4 cursor-pointer font-bold group-open:bg-indigo-50 transition-colors flex justify-start items-center gap-2">
+                    <span className="text-indigo-500 group-open:rotate-180 transition-transform">▼</span>
+                    <span>Visualizar mis puestos de trabajo ({misTrabajos.length})</span>
                 </summary>
                 <div className="divide-y divide-gray-200">
                     {misTrabajos.map((trabajo) => (

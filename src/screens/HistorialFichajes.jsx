@@ -75,62 +75,65 @@ export default function HistorialFichajes() {
 
     return(
         <div className="p-10">
-            <div className="mb-5">
-                <h2 className="text-2xl font-bold text-slate-800 mb-3">Historial de fichajes</h2>
-                <button className="flex flex-row items-center gap-2 mb-5" onClick={() => setFilterVisibility(!filterVisibility)}>
-                    <img className="h-3 w-3" src={filterVisibility ? arrowDown : arrowRight}/>
-                    <p>Filtrar por días</p>
-                </button>
-                {filterVisibility && (
-                    <div className="mb-5">
-                        <div className="flex flex-row gap-4 mb-5">
-                            <div className="border rounded-xl p-4 flex flex-col items-center">
-                                <p className="font-semibold text-slate-700 mb-2">Desde:</p>
-                                <div className="scale-90 origin-top">
-                                    <DayPicker mode="single" selected={fecha1} onSelect={setFecha1}/>
+            <h2 className="text-2xl font-bold text-slate-800 mb-5">Historial de fichajes</h2>
+            <div className="rounded-2xl border border-slate-200 shadow-sm p-4">
+                <div className="mb-5">
+                    
+                    <button className="flex flex-row items-center gap-2 mb-5" onClick={() => setFilterVisibility(!filterVisibility)}>
+                        <img className="h-3 w-3" src={filterVisibility ? arrowDown : arrowRight}/>
+                        <p className="text-slate-700">Filtrar por días</p>
+                    </button>
+                    {filterVisibility && (
+                        <div className="mb-5">
+                            <div className="flex flex-row gap-4 mb-5">
+                                <div className="border rounded-xl p-4 flex flex-col items-center">
+                                    <p className="font-semibold text-slate-700 mb-2">Desde:</p>
+                                    <div className="scale-90 origin-top">
+                                        <DayPicker mode="single" selected={fecha1} onSelect={setFecha1}/>
+                                    </div>
+                                </div>
+                                <div className="border rounded-xl p-4 flex flex-col items-center">
+                                    <p className="font-semibold text-slate-700 mb-2">Hasta:</p>
+                                    <div className="scale-90 origin-top">
+                                        <DayPicker mode="single" selected={fecha2} onSelect={setFecha2}/>
+                                    </div>
                                 </div>
                             </div>
-                            <div className="border rounded-xl p-4 flex flex-col items-center">
-                                <p className="font-semibold text-slate-700 mb-2">Hasta:</p>
-                                <div className="scale-90 origin-top">
-                                    <DayPicker mode="single" selected={fecha2} onSelect={setFecha2}/>
-                                </div>
-                            </div>
+                            <button 
+                                onClick={() => filtrarFichajes(fecha1, fecha2, datos)}
+                                className="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-medium rounded-xl shadow-sm transition-all duration-150"
+                            >
+                                Filtrar
+                            </button>
                         </div>
-                        <button 
-                            onClick={() => filtrarFichajes(fecha1, fecha2, datos)}
-                            className="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-medium rounded-xl shadow-sm transition-all duration-150"
-                        >
-                            Filtrar
-                        </button>
-                    </div>
-                )}
-            </div>
-            <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
-                <table className="min-w-full text-sm">
-                    <thead className="bg-slate-100 text-slate-700">
-                        <tr>
-                            <th className="bg-slate-100 text-slate-700 text-center">Día</th>
-                            <th className="px-4 py-3 font-semibold text-center">Hora</th>
-                            {/* <th>Ubicación</th> */}
-                            <th className="px-4 py-3 font-semibold text-center">Tipo</th>
-                        </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-200">
-                        {fichajesFiltrados.map((fichaje) => (
-                            <tr key={fichaje.id}>
-                                <td className="px-4 py-3 whitespace-nowrap text-center">
-                                    {obtenerDia(fichaje.createdAt)}
-                                </td>
-                                <td className="px-4 py-3 whitespace-nowrap text-center">
-                                    {obtenerHora(fichaje.createdAt)}
-                                </td>
-                                {/* <td>{String(fichaje.ubicacion)}</td> */}
-                                <td className="px-4 py-3 whitespace-nowrap text-center">{fichaje.tipo}</td>
+                    )}
+                </div>
+                <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+                    <table className="min-w-full text-sm">
+                        <thead className="bg-slate-100 text-slate-700">
+                            <tr>
+                                <th className="bg-slate-100 text-slate-700 text-center">Día</th>
+                                <th className="px-4 py-3 font-semibold text-center">Hora</th>
+                                {/* <th>Ubicación</th> */}
+                                <th className="px-4 py-3 font-semibold text-center">Tipo</th>
                             </tr>
-                        ))}
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody className="divide-y divide-slate-200">
+                            {fichajesFiltrados.map((fichaje) => (
+                                <tr key={fichaje.id}>
+                                    <td className="px-4 py-3 whitespace-nowrap text-center">
+                                        {obtenerDia(fichaje.createdAt)}
+                                    </td>
+                                    <td className="px-4 py-3 whitespace-nowrap text-center">
+                                        {obtenerHora(fichaje.createdAt)}
+                                    </td>
+                                    {/* <td>{String(fichaje.ubicacion)}</td> */}
+                                    <td className="px-4 py-3 whitespace-nowrap text-center">{fichaje.tipo}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
         

@@ -40,7 +40,7 @@ export async function getTrabajoById(trabajoId){
     return data ? Trabajo.fromSupabase(data) : null
 }
 
-export async function getAllTrabajosByEmpleadorId(empleadorId){
+export async function getTrabajosByEmpleadorId(empleadorId){
     const {data, error} = await supabase
         .from('Trabajos')
         .select('*')

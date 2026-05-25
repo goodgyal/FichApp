@@ -6,7 +6,8 @@ import { getUsuarioById } from "../services/usuarios/usuariosRepository"
 import { getHorariosByTrabajoId } from "../services/horarios/horariosRepository"
 import { getFechasFestivasByTrabajoId } from "../services/fechaFestiva/fechasFestivasRepository"
 import { DayPicker } from "react-day-picker"
-import { searchUsuariosByMailOrName } from '../services/usuarios/usuariosServices'
+import { asignarTrabajo, searchUsuariosByMailOrName} from '../services/usuarios/usuariosServices'
+import toast, { Toaster } from 'react-hot-toast'
 
 export default function DetallesTrabajo(){
 
@@ -43,7 +44,37 @@ export default function DetallesTrabajo(){
         setSeleccionados((prev) => prev.includes(id) ? prev.filter(item => item !== id) : [...prev, id])
     }
 
-    const asignarEmpleados = async () => {}
+    const asignarEmpleados = async () => {
+      try {
+        // 1. Buscamos los objetos completos de los usuarios seleccionados usando sus IDs
+        const empleadosAAsignar = usuariosFiltrados.filter(u => seleccionados.includes(u.id));
+
+        // 2. Mapeamos cada empleado a una promesa de asignación (solo si no tienen ya este trabajo)
+        const promesasAsignacion = empleadosAAsignar.map(async (empleado) => {
+          // Nota: Si en tu base de datos viene como 'trabajo_id', asegúrate de usar el nombre correcto aquí
+          if (empleado.trabajoId !== trabajo.id) {
+            // Ejecutamos la función y guardamos el resultado
+            const resultado = await asignarTrabajo(empleado.id, trabajo.id);
+            if (!resultado) {
+              throw new Error(`No se pudo asignar a ${empleado.nombre}`);
+            }
+          }
+        });
+
+        // 3. Esperamos a que TODAS las peticiones de actualización terminen de verdad
+        await Promise.all(promesasAsignacion);
+
+        // 4. Si llegamos aquí, todo impactó en Supabase con éxito
+        toast.success("Usuarios asignados exitosamente");
+        
+        // Opcional: Limpiar la selección tras el éxito
+        setSeleccionados([]);
+        
+      } catch (error) {
+        console.error("Fallo en la asignación masiva:", error);
+        toast.error("Hubo algún fallo añadiendo los usuarios");
+      }
+    }
 
     if (!trabajo || horarios.length === 0) {
         return (<div>Cargando detalles del trabajo...</div>)
@@ -201,6 +232,7 @@ export default function DetallesTrabajo(){
                     </button>
                 </div>
                 </div>
+                <Toaster position='top'/>
         </div>
     )
 }

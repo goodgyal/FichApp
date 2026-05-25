@@ -70,6 +70,24 @@ export async function getAllUsuarios() {
     return data.map(datoPlano => Usuario.fromSupabase(datoPlano))
 }
 
+export async function getUsuariosByTrabajoId(trabajoId) {
+    const {data, error} = await supabase
+        .from('Usuarios')
+        .select('*')
+        .eq('trabajo_id', trabajoId)
+
+    if (error) {
+        console.error("Error obteniendo los usuarios", error.message)
+        return []
+    }
+
+    if (!data) {
+        return []
+    }
+
+    return data.map(datoPlano => Usuario.fromSupabase(datoPlano))
+}
+
 export async function updateUsuarioByCorreo(correo, cambios) {
     const datosUpdate = {}
     if (cambios.nombre) datosUpdate.nombre = cambios.nombre
@@ -81,6 +99,26 @@ export async function updateUsuarioByCorreo(correo, cambios) {
         .from('Usuarios')
         .update(datosUpdate)
         .eq('correo', correo)
+        .select()
+
+    if (error) {
+        console.error("Error actualizando el usuario:", error.message)
+    }
+
+    return data && data.length > 0 ? Usuario.fromSupabase(data[0]) : null
+}
+
+export async function updateUsuarioById(id, cambios) {
+    const datosUpdate = {}
+    if (cambios.nombre) datosUpdate.nombre = cambios.nombre
+    if (cambios.correo) datosUpdate.correo = cambios.correo
+    if (cambios.rol) datosUpdate.rol = cambios.rol
+    if (cambios.trabajoId) datosUpdate.trabajo_id = cambios.trabajoId
+
+    const {data, error} = await supabase
+        .from('Usuarios')
+        .update(datosUpdate)
+        .eq('id', id)
         .select()
 
     if (error) {
